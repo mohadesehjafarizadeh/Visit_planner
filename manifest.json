@@ -1,0 +1,10 @@
+{
+  "name": "پلنر شناسنامه مشتری و سوابق ویزیت",
+  "short_name": "پلنر ویزیت",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f7f4eb",
+  "theme_color": "#0b4d3b",
+  "lang": "fa",
+  "dir": "rtl"
+}
