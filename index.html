@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>پلنر شناسنامه مشتری و سوابق ویزیت</title>
+  <meta name="theme-color" content="#0b4d3b" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- صفحه ورود (اعتبار ۳۰ روزه) -->
+  <div id="login-screen" class="login-screen hidden">
+    <div class="login-card">
+      <div class="login-logo">✚</div>
+      <h1>پلنر شناسنامه مشتری</h1>
+      <p class="login-subtitle">Customer Visit Planner</p>
+      <p class="login-hint">ورود هر ۳۰ روز یک‌بار جهت به‌روزرسانی نشست الزامی است.</p>
+
+      <form id="login-form">
+        <div class="form-group">
+          <label for="login-username">نام کاربری</label>
+          <input type="text" id="login-username" placeholder="مثلاً: ali_rezaei" required />
+        </div>
+        <div class="form-group">
+          <label for="login-password">رمز عبور</label>
+          <input type="password" id="login-password" placeholder="رمز عبور خود را وارد کنید" required />
+        </div>
+        <div class="form-group">
+          <label for="login-company">نام شرکت پخش</label>
+          <input type="text" id="login-company" placeholder="مثلاً: پخش داروپخش" required />
+        </div>
+        <button type="submit" class="btn-primary full-width">ورود به سامانه</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- بدنه اصلی اپلیکیشن -->
+  <div id="app-shell" class="app-shell hidden">
+    <!-- هدر -->
+    <header class="app-header">
+      <div class="header-content">
+        <div class="header-title">
+          <h1>پلنر شناسنامه مشتری و سوابق ویزیت</h1>
+          <span>Customer Visit Planner</span>
+        </div>
+        <div class="header-badge" title="نسخه ویزیتور">✚</div>
+      </div>
+    </header>
+
+    <!-- محتوای تب‌ها -->
+    <main class="app-main">
+      <!-- تب ۱: داشبورد -->
+      <section id="tab-dashboard" class="tab-view active">
+        <div id="dashboard-content"></div>
+      </section>
+
+      <!-- تب ۲: داروخانه‌ها -->
+      <section id="tab-pharmacies" class="tab-view">
+        <div class="section-card">
+          <div class="search-box">
+            <input type="text" id="pharmacy-search" placeholder="جستجوی نام داروخانه، شهر، آدرس یا مشتری..." />
+            <button id="clear-search" class="clear-btn hidden" title="پاک کردن">×</button>
+          </div>
+          <div class="list-meta">
+            <span id="pharmacy-count">0 داروخانه</span>
+            <span class="badge-sort">مرتب‌شده بر اساس الفبای فارسی</span>
+          </div>
+        </div>
+        <div id="pharmacy-list" class="pharmacy-list"></div>
+      </section>
+
+      <!-- تب ۳: پیگیری‌ها -->
+      <section id="tab-followups" class="tab-view">
+        <div class="filter-bar" id="followup-filters">
+          <button class="filter-chip active" data-filter="همه">همه</button>
+          <button class="filter-chip" data-filter="برنامه‌ریزی شده">برنامه‌ریزی شده</button>
+          <button class="filter-chip" data-filter="فوری">فوری</button>
+          <button class="filter-chip" data-filter="نیاز به تماس">نیاز به تماس</button>
+          <button class="filter-chip" data-filter="انجام شده">انجام شده</button>
+        </div>
+        <div id="followup-list" class="followup-list"></div>
+      </section>
+
+      <!-- تب ۴: تنظیمات -->
+      <section id="tab-settings" class="tab-view">
+        <div class="section-card">
+          <div class="card-header">
+            <h2>اطلاعات نشست کاربری</h2>
+          </div>
+          <div class="card-body settings-info" id="settings-session-info"></div>
+        </div>
+
+        <div class="section-card">
+          <div class="card-header">
+            <h2>مدیریت حساب و خروج</h2>
+          </div>
+          <div class="card-body settings-actions">
+            <button id="btn-logout" class="btn-danger full-width">خروج از حساب کاربری</button>
+            <button id="btn-reset-demo" class="btn-outline full-width">بازنشانی اطلاعات نمونه</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ناوبری پایین -->
+    <nav class="bottom-nav">
+      <button class="nav-item active" data-tab="dashboard">
+        <span class="nav-icon">🏠</span>
+        <span>داشبورد</span>
+      </button>
+      <button class="nav-item" data-tab="pharmacies">
+        <span class="nav-icon">🏥</span>
+        <span>داروخانه‌ها</span>
+      </button>
+      <button class="nav-item" data-tab="followups">
+        <span class="nav-icon">📋</span>
+        <span>پیگیری‌ها</span>
+      </button>
+      <button class="nav-item" data-tab="settings">
+        <span class="nav-icon">⚙️</span>
+        <span>تنظیمات</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- مودال تایید خروج -->
+  <div id="exit-modal" class="modal-overlay hidden">
+    <div class="modal-box">
+      <h3>تایید خروج</h3>
+      <p id="exit-modal-text">آیا از خروج از برنامه مطمئن هستید؟</p>
+      <div class="modal-actions">
+        <button id="exit-confirm-btn" class="btn-danger">بله، خارج شو</button>
+        <button id="exit-cancel-btn" class="btn-outline">انصراف</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- توست پیام -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
